@@ -1,0 +1,156 @@
+.feedback {
+  background-color: #e0cbb4;
+  padding: 64px 16px;
+}
+
+.feedback-container {
+  max-width: 320px;
+
+  margin: 0 auto;
+}
+
+.feedback-title {
+  font-family: Aboreto, sans-serif;
+  line-height: 1.2;
+  font-size: 36px;
+  letter-spacing: 0.01em;
+  margin-bottom: 24px;
+  text-align: left;
+}
+
+.feedback-list {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  align-items: center;
+}
+
+.feedback-item {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 32px;
+  background-color: #c29d84;
+  border-radius: 32px;
+  border: 1px solid rgba(11, 8, 3, 0.15);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.feedback-item:hover,
+.feedback-item:active {
+  transform: translateY(-15px);
+  box-shadow: 0 10px 20px rgba(15, 15, 15, 0.15);
+}
+
+.feedback-stars {
+  margin-bottom: 24px;
+}
+/* ______animation-stars_______ */
+.feedback-item .active {
+  opacity: 0;
+  transform: scale(0.5);
+  transition: opacity 0.1s ease, transform 0.3s ease;
+}
+
+.feedback-item:hover .active {
+  animation: starActive 0.4s ease-out forwards;
+}
+
+.feedback-item:hover .active:nth-child(1) {
+  animation-delay: 0.05s;
+}
+.feedback-item:hover .active:nth-child(2) {
+  animation-delay: 0.1s;
+}
+.feedback-item:hover .active:nth-child(3) {
+  animation-delay: 0.15s;
+}
+.feedback-item:hover .active:nth-child(4) {
+  animation-delay: 0.2s;
+}
+.feedback-item:hover .active:nth-child(5) {
+  animation-delay: 0.25s;
+}
+
+@keyframes starActive {
+  0% {
+    opacity: 0;
+    transform: scale(0.5);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* ________________________________ */
+.feedback-stars-white {
+  fill: none;
+  stroke: #0b0803;
+}
+
+.feedback-stars-text {
+  color: #0b0803;
+  font-family: Quicksand;
+  font-size: 18px;
+  line-height: 1.5;
+  max-width: 224px;
+}
+
+.feedback-stars-name {
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+/* _____tablet_____ */
+
+@media only screen and (min-width: 767.8px) {
+  .feedback-container {
+    max-width: 704px;
+  }
+
+  .feedback {
+    padding: 64px 32px;
+  }
+
+  .feedback-stars-text {
+    max-width: 276px;
+  }
+
+  .feedback-item {
+    flex-basis: calc((100% - 24px) / 2);
+  }
+
+  .feedback-list {
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    row-gap: 24px;
+    column-gap: 24px;
+    align-items: stretch;
+  }
+}
+
+/* ____Desctop */
+
+@media only screen and (min-width: 1440px) {
+  .feedback-container {
+    max-width: 1312px;
+  }
+
+  .feedback {
+    padding: 64px;
+  }
+
+  .feedback-title {
+    font-size: 48px;
+    max-width: 416px;
+  }
+
+  .feedback-item {
+    flex-basis: calc((100% - 72px) / 4);
+  }
+}
